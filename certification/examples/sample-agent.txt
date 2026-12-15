@@ -1,0 +1,5 @@
+Fictional agent artifact for certification examples.
+Name: sample-agent v1.0.0
+Behaviour: reads a task list, emits a summary, exits with code 0.
+This file is fictional test data. It contains no real code and no
+credentials. Its SHA-256 is recorded in the example certification forms.

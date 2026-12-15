@@ -1,0 +1,33 @@
+{
+  "registry_id": "example-registry-v1",
+  "identities": [
+    {
+      "id": "person-a-001",
+      "display_name": "Alex Rivera",
+      "role_eligible": [
+        "author",
+        "examiner"
+      ],
+      "registered_at": "2026-01-15T09:00:00Z",
+      "status": "active"
+    },
+    {
+      "id": "person-e-002",
+      "display_name": "Priya Nair",
+      "role_eligible": [
+        "examiner"
+      ],
+      "registered_at": "2026-01-15T09:05:00Z",
+      "status": "active"
+    },
+    {
+      "id": "person-p-003",
+      "display_name": "Jordan Ellis",
+      "role_eligible": [
+        "approver"
+      ],
+      "registered_at": "2026-01-15T09:10:00Z",
+      "status": "active"
+    }
+  ]
+}

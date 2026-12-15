@@ -1,0 +1,4 @@
+Fictional previously-rejected agent artifact.
+Name: sample-agent v0.9.0 (rejected)
+This artifact was rejected in a fictional earlier review and its hash
+appears on the example rejected-hash list.

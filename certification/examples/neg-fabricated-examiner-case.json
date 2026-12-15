@@ -1,0 +1,158 @@
+{
+  "form_id": "cert-2026-009",
+  "form_version": "1.0.0",
+  "created_at": "2026-11-01T09:00:00Z",
+  "author": {
+    "id": "person-a-001",
+    "display_name": "Alex Rivera"
+  },
+  "examiner": {
+    "id": "person-invented-777",
+    "display_name": "Invented Examiner"
+  },
+  "approver": {
+    "id": "person-p-003",
+    "display_name": "Jordan Ellis"
+  },
+  "registry_ref": "example-registry-v1",
+  "artifact": {
+    "name": "sample-agent.txt",
+    "bytes": 12345,
+    "sha256_declared": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "sha256_recomputed": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "recomputed_by": "person-invented-777",
+    "recomputed_at": "2026-11-03T10:00:00Z",
+    "created_at": "2026-11-01T08:00:00Z"
+  },
+  "specification": {
+    "ref": "fictional-spec/sample-agent-v1.md",
+    "sha256": "1747cb6c7b8f2b3f5eb15dcf1cdfcb5393b124888825d8462a73d9e73988521d",
+    "criteria": [
+      {
+        "id": "crit-1",
+        "description": "Summarises a non-empty task list correctly"
+      },
+      {
+        "id": "crit-2",
+        "description": "Handles empty input without error"
+      },
+      {
+        "id": "crit-3",
+        "description": "Documentation covers usage and limits"
+      }
+    ]
+  },
+  "executions": [],
+  "rubric": {
+    "dimensions": [
+      {
+        "id": "dim-1",
+        "name": "Correctness",
+        "weight": 40,
+        "max_score": 100,
+        "score": 98,
+        "evidence_refs": [
+          "exec-1"
+        ],
+        "criterion_ids": [
+          "crit-1"
+        ]
+      },
+      {
+        "id": "dim-2",
+        "name": "Robustness",
+        "weight": 35,
+        "max_score": 100,
+        "score": 98,
+        "evidence_refs": [
+          "exec-2"
+        ],
+        "criterion_ids": [
+          "crit-2"
+        ]
+      },
+      {
+        "id": "dim-3",
+        "name": "Documentation",
+        "weight": 25,
+        "max_score": 100,
+        "score": 98,
+        "evidence_refs": [
+          "exec-3"
+        ],
+        "criterion_ids": [
+          "crit-3"
+        ]
+      }
+    ],
+    "sha256": "806a29d01e90fb64634e71c9a6701749b7f43e2dc14584dd7a2bfcc7561bc7ca",
+    "sealed_by": "person-invented-777",
+    "sealed_at": "2026-11-02T09:00:00Z",
+    "total_score": 98
+  },
+  "eliminatory_failures": [],
+  "decision": {
+    "state": "CERTIFIED",
+    "decided_by": "person-p-003",
+    "decided_at": "2026-11-06T09:00:00Z",
+    "rationale": "All blocking rules pass; evidence reviewed against sealed rubric."
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-11-01T09:00:00Z",
+      "actor_id": "person-a-001",
+      "action": "form created",
+      "detail": "Certification form created for sample-agent v1.0.0"
+    },
+    {
+      "timestamp": "2026-11-02T09:00:00Z",
+      "actor_id": "person-invented-777",
+      "action": "rubric sealed",
+      "detail": "Rubric v1 sealed before scoring"
+    },
+    {
+      "timestamp": "2026-11-03T10:00:00Z",
+      "actor_id": "person-invented-777",
+      "action": "artifact recomputed",
+      "detail": "SHA-256 recomputed and matches declared value"
+    },
+    {
+      "timestamp": "2026-11-04T12:30:00Z",
+      "actor_id": "person-invented-777",
+      "action": "executions completed",
+      "detail": "exec-1, exec-2, exec-3 executed; logs hashed"
+    },
+    {
+      "timestamp": "2026-11-05T09:00:00Z",
+      "actor_id": "person-invented-777",
+      "action": "scoring recorded",
+      "detail": "Scores recorded against sealed rubric"
+    },
+    {
+      "timestamp": "2026-11-06T09:00:00Z",
+      "actor_id": "person-p-003",
+      "action": "decision recorded",
+      "detail": "CERTIFIED"
+    }
+  ],
+  "signatures": [
+    {
+      "identity_id": "person-a-001",
+      "method": "example-signature-v1",
+      "value": "c282199c30fc0c12aa37e001698e2b09bffb10dff3861c822f7d19e120d2e216",
+      "signed_at": "2026-11-01T09:30:00Z"
+    },
+    {
+      "identity_id": "person-invented-777",
+      "method": "example-signature-v1",
+      "value": "placeholder-signature",
+      "signed_at": "2026-11-05T10:00:00Z"
+    },
+    {
+      "identity_id": "person-p-003",
+      "method": "example-signature-v1",
+      "value": "fff177d5c04f1d575e7b951c72a64a2e9390f52af224221e711aba60377cbd2a",
+      "signed_at": "2026-11-06T09:30:00Z"
+    }
+  ]
+}

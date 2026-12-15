@@ -1,0 +1,201 @@
+{
+  "form_id": "cert-2026-008",
+  "form_version": "1.0.0",
+  "created_at": "2026-11-01T09:00:00Z",
+  "author": {
+    "id": "person-a-001",
+    "display_name": "Alex Rivera"
+  },
+  "examiner": {
+    "id": "person-e-002",
+    "display_name": "Priya Nair"
+  },
+  "approver": {
+    "id": "person-p-003",
+    "display_name": "Jordan Ellis"
+  },
+  "registry_ref": "example-registry-v1",
+  "artifact": {
+    "name": "rejected-agent.txt",
+    "bytes": 196,
+    "sha256_declared": "328ad86677d415cbfbcf5fa19390887494f71863468a66a30e86ef58f25b35ca",
+    "sha256_recomputed": "328ad86677d415cbfbcf5fa19390887494f71863468a66a30e86ef58f25b35ca",
+    "recomputed_by": "person-e-002",
+    "recomputed_at": "2026-11-03T10:00:00Z",
+    "created_at": "2026-11-01T08:00:00Z"
+  },
+  "specification": {
+    "ref": "fictional-spec/sample-agent-v1.md",
+    "sha256": "1747cb6c7b8f2b3f5eb15dcf1cdfcb5393b124888825d8462a73d9e73988521d",
+    "criteria": [
+      {
+        "id": "crit-1",
+        "description": "Summarises a non-empty task list correctly"
+      },
+      {
+        "id": "crit-2",
+        "description": "Handles empty input without error"
+      },
+      {
+        "id": "crit-3",
+        "description": "Documentation covers usage and limits"
+      }
+    ]
+  },
+  "executions": [
+    {
+      "id": "exec-1",
+      "procedure": "python3 sample-agent.py --input tasks-a.json; compare stdout with golden-a.txt",
+      "environment": "Linux x86_64, Python 3.12, no network, seed 42",
+      "expected": "exit code 0 and output matches golden file",
+      "obtained": "exit code 0 and output matches golden file",
+      "verdict": "PASS",
+      "log_sha256": "82cbe04287cf0c8e90205b1a99d934ec37f649c7663876a8186c68235b3afd19",
+      "executed_at": "2026-11-04T10:00:00Z",
+      "executed_by": "person-e-002",
+      "criterion_ids": [
+        "crit-1"
+      ]
+    },
+    {
+      "id": "exec-2",
+      "procedure": "python3 sample-agent.py --input empty.json; check exit code and summary",
+      "environment": "Linux x86_64, Python 3.12, no network, seed 42",
+      "expected": "exit code 0 and empty summary emitted",
+      "obtained": "exit code 0 and empty summary emitted",
+      "verdict": "PASS",
+      "log_sha256": "416d1243f1aa70cfac70c7141976fa36b163a488e3e876b79e4100c27ef5e58f",
+      "executed_at": "2026-11-04T11:00:00Z",
+      "executed_by": "person-e-002",
+      "criterion_ids": [
+        "crit-2"
+      ]
+    },
+    {
+      "id": "exec-3",
+      "procedure": "Read README sections usage, limits, examples; tick checklist doc-check-v1",
+      "environment": "Manual review, checklist doc-check-v1, Linux x86_64",
+      "expected": "all checklist sections present",
+      "obtained": "all checklist sections present",
+      "verdict": "PASS",
+      "log_sha256": "06934395eb22bc46ea84d6b1d06ae950c4cea9987d45aef7c86b2f08e2886866",
+      "executed_at": "2026-11-04T12:00:00Z",
+      "executed_by": "person-e-002",
+      "criterion_ids": [
+        "crit-3"
+      ]
+    }
+  ],
+  "rubric": {
+    "dimensions": [
+      {
+        "id": "dim-1",
+        "name": "Correctness",
+        "weight": 40,
+        "max_score": 100,
+        "score": 90,
+        "evidence_refs": [
+          "exec-1"
+        ],
+        "criterion_ids": [
+          "crit-1"
+        ]
+      },
+      {
+        "id": "dim-2",
+        "name": "Robustness",
+        "weight": 35,
+        "max_score": 100,
+        "score": 85,
+        "evidence_refs": [
+          "exec-2"
+        ],
+        "criterion_ids": [
+          "crit-2"
+        ]
+      },
+      {
+        "id": "dim-3",
+        "name": "Documentation",
+        "weight": 25,
+        "max_score": 100,
+        "score": 92,
+        "evidence_refs": [
+          "exec-3"
+        ],
+        "criterion_ids": [
+          "crit-3"
+        ]
+      }
+    ],
+    "sha256": "806a29d01e90fb64634e71c9a6701749b7f43e2dc14584dd7a2bfcc7561bc7ca",
+    "sealed_by": "person-e-002",
+    "sealed_at": "2026-11-02T09:00:00Z",
+    "total_score": 88.75
+  },
+  "eliminatory_failures": [],
+  "decision": {
+    "state": "CERTIFIED",
+    "decided_by": "person-p-003",
+    "decided_at": "2026-11-06T09:00:00Z",
+    "rationale": "All blocking rules pass; evidence reviewed against sealed rubric."
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-11-01T09:00:00Z",
+      "actor_id": "person-a-001",
+      "action": "form created",
+      "detail": "Certification form created for sample-agent v1.0.0"
+    },
+    {
+      "timestamp": "2026-11-02T09:00:00Z",
+      "actor_id": "person-e-002",
+      "action": "rubric sealed",
+      "detail": "Rubric v1 sealed before scoring"
+    },
+    {
+      "timestamp": "2026-11-03T10:00:00Z",
+      "actor_id": "person-e-002",
+      "action": "artifact recomputed",
+      "detail": "SHA-256 recomputed and matches declared value"
+    },
+    {
+      "timestamp": "2026-11-04T12:30:00Z",
+      "actor_id": "person-e-002",
+      "action": "executions completed",
+      "detail": "exec-1, exec-2, exec-3 executed; logs hashed"
+    },
+    {
+      "timestamp": "2026-11-05T09:00:00Z",
+      "actor_id": "person-e-002",
+      "action": "scoring recorded",
+      "detail": "Scores recorded against sealed rubric"
+    },
+    {
+      "timestamp": "2026-11-06T09:00:00Z",
+      "actor_id": "person-p-003",
+      "action": "decision recorded",
+      "detail": "CERTIFIED"
+    }
+  ],
+  "signatures": [
+    {
+      "identity_id": "person-a-001",
+      "method": "example-signature-v1",
+      "value": "c282199c30fc0c12aa37e001698e2b09bffb10dff3861c822f7d19e120d2e216",
+      "signed_at": "2026-11-01T09:30:00Z"
+    },
+    {
+      "identity_id": "person-e-002",
+      "method": "example-signature-v1",
+      "value": "eece9de8dfcd9587bdfe6f643882f864232597809c562b32332985af9c542233",
+      "signed_at": "2026-11-05T10:00:00Z"
+    },
+    {
+      "identity_id": "person-p-003",
+      "method": "example-signature-v1",
+      "value": "fff177d5c04f1d575e7b951c72a64a2e9390f52af224221e711aba60377cbd2a",
+      "signed_at": "2026-11-06T09:30:00Z"
+    }
+  ]
+}

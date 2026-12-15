@@ -1,0 +1,423 @@
+{
+  "$defs": {
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "display_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "display_name"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "description": "Lowercase hex SHA-256 digest. Pattern/placeholder detection beyond format is enforced by the validator (R003).",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "timestamp": {
+      "description": "RFC 3339 UTC timestamp with Z suffix.",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$",
+      "type": "string"
+    }
+  },
+  "$id": "https://example.invalid/open-agent-verification/certification-form.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Certification form for the Independent Agent Certification Framework (SPEC.md v1.0.0). CC-BY 4.0.",
+  "properties": {
+    "approver": {
+      "$ref": "#/$defs/identity"
+    },
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "recomputed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "recomputed_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256_declared": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sha256_recomputed": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "name",
+        "bytes",
+        "sha256_declared",
+        "sha256_recomputed",
+        "recomputed_by",
+        "recomputed_at",
+        "created_at"
+      ],
+      "type": "object"
+    },
+    "audit_trail": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "actor_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "detail": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "timestamp": {
+            "$ref": "#/$defs/timestamp"
+          }
+        },
+        "required": [
+          "timestamp",
+          "actor_id",
+          "action",
+          "detail"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "author": {
+      "$ref": "#/$defs/identity"
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "decision": {
+      "additionalProperties": false,
+      "properties": {
+        "decided_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "decided_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "CERTIFIED",
+            "REJECTED",
+            "QUARANTINE-AUDIT"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "decided_by",
+        "decided_at",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "eliminatory_failures": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "description"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "examiner": {
+      "$ref": "#/$defs/identity"
+    },
+    "executions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "criterion_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "environment": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "executed_at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "executed_by": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "expected": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "log_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "obtained": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "procedure": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "INCONCLUSIVE"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "procedure",
+          "environment",
+          "expected",
+          "obtained",
+          "verdict",
+          "log_sha256",
+          "executed_at",
+          "executed_by",
+          "criterion_ids"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "form_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "form_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "registry_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "rubric": {
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "criterion_ids": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "evidence_refs": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "max_score": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "score": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "weight": {
+                "exclusiveMinimum": 0,
+                "maximum": 100,
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "weight",
+              "max_score",
+              "score",
+              "evidence_refs"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "sealed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "sealed_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "total_score": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "dimensions",
+        "sha256",
+        "sealed_by",
+        "sealed_at",
+        "total_score"
+      ],
+      "type": "object"
+    },
+    "signatures": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "identity_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "method": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "signed_at": {
+            "$ref": "#/$defs/timestamp"
+          },
+          "value": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "identity_id",
+          "method",
+          "value",
+          "signed_at"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "specification": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "description"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "ref",
+        "sha256",
+        "criteria"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "form_id",
+    "form_version",
+    "created_at",
+    "author",
+    "examiner",
+    "approver",
+    "registry_ref",
+    "artifact",
+    "specification",
+    "executions",
+    "rubric",
+    "eliminatory_failures",
+    "decision",
+    "audit_trail",
+    "signatures"
+  ],
+  "title": "Independent Agent Certification Form",
+  "type": "object"
+}

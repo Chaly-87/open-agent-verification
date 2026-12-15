@@ -1,0 +1,17 @@
+License note for the specification text
+========================================
+
+`SPEC.md` and `schema/certification-form.schema.json` in this component
+are licensed under the Creative Commons Attribution 4.0 International
+License (CC-BY 4.0).
+
+You are free to share and adapt the specification text and schema for
+any purpose, even commercially, provided you give appropriate credit,
+provide a link to the license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+License summary:   https://creativecommons.org/licenses/by/4.0/
+
+All code in this component (`certify.py`, `tests/`, and example data
+files) is licensed separately under the Apache License, Version 2.0.
+See the `LICENSE` file.
